@@ -1,0 +1,15 @@
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+@keyframes line{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
+body{animation:fade .9s var(--ease)}body.leaving{opacity:0;transition:opacity .35s}
+/* hero text reveal: each line slides up from a mask */
+.mask{display:block;overflow:hidden;padding-bottom:.08em}.mask>span{display:block;animation:rise 1.2s var(--ease) both;animation-delay:var(--d,.2s)}
+.hero .fade-in{animation:fade 1.4s 1.1s both}
+.scroll-ind::after{animation:line 2.4s ease-in-out infinite}
+/* scroll reveal: images unveil with a clip, text fades up once */
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--rd,0s)}
+[data-reveal].in{opacity:1;transform:none}
+[data-reveal=clip]{opacity:1;transform:none;clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--ease)}
+[data-reveal=clip].in{clip-path:inset(0)}
+.work:not([hidden]){animation:fade .6s var(--ease)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}[data-reveal]{opacity:1;transform:none;clip-path:none}}
