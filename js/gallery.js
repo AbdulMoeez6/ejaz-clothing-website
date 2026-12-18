@@ -1,0 +1,23 @@
+(()=>{
+const lb=document.createElement("div");lb.className="lb";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","Image viewer");
+lb.innerHTML=`<button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous image">&larr;</button><button class="nx" aria-label="Next image">&rarr;</button><div class="stage"><div class="ph" role="img"></div></div><div class="lb-cap"><strong></strong><span></span></div>`;
+document.body.appendChild(lb);
+let list=[],i=0,opener=null;const img=lb.querySelector(".ph");
+const show=()=>{const e=list[i],d=e.dataset;img.style.setProperty("--img",`url('${d.src}')`);img.setAttribute("aria-label",d.title);
+ lb.querySelector("strong").textContent=d.title;lb.querySelector("span").textContent=d.caption||"";
+ lb.querySelectorAll(".pv,.nx").forEach(b=>b.hidden=list.length<2)};
+const close=()=>{lb.classList.remove("open");document.body.style.overflow="";opener&&opener.focus()};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-lightbox]");if(!t)return;
+ const scope=t.closest("#portfolio-grid,#home-portfolio,.d-gallery,.masonry")||document;
+ list=[...scope.querySelectorAll("[data-lightbox]")].filter(x=>!x.closest("[hidden]"));i=list.indexOf(t);opener=t;
+ show();lb.classList.add("open");document.body.style.overflow="hidden";lb.querySelector(".x").focus()});
+const step=d=>{i=(i+d+list.length)%list.length;show()};
+lb.querySelector(".x").onclick=close;lb.querySelector(".pv").onclick=()=>step(-1);lb.querySelector(".nx").onclick=()=>step(1);
+lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("stage"))close()});
+addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;
+ if(e.key==="Escape")close();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);
+ if(e.key==="Tab"){const f=[...lb.querySelectorAll("button:not([hidden])")],a=document.activeElement;
+  if(e.shiftKey&&a===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&a===f.at(-1)){e.preventDefault();f[0].focus()}}});
+let sx=0;lb.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)step(d<0?1:-1)});
+})();
